@@ -9,19 +9,29 @@
   <body>
     <main class="page">
       <h1>Регистрация на прогулку</h1>
-      <form class="form" action="#" method="post">
-        <!-- TODO fieldset/legend -->
-        <div class="form__field">
-          <label>Имя</label><input type="text" placeholder="Введите имя" />
-        </div>
-        <div class="form__field">
-          <label>Email</label
-          ><input type="text" placeholder="name@example.com" />
-        </div>
-        <!-- TODO radio, checkbox, select, textarea --><button type="submit">
-          Записаться
-        </button>
+      <form class="form">
+        <fieldset>
+          <legend>Контакты</legend>
+          <div class="form__field"><label for="name">Имя</label><input id="name" name="name" required></div>
+          <div class="form__field"><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+        </fieldset>
+        <fieldset>
+          <legend>Время прогулки</legend>
+          <label><input type="radio" name="time" value="morning" required> Утро</label>
+          <label><input type="radio" name="time" value="evening"> Вечер</label>
+        </fieldset>
+        <div class="form__field"><label for="route">Маршрут</label><select id="route" name="route"><option value="park">Парк</option><option value="center">Центр</option></select></div>
+        <div class="form__field"><label for="comment">Комментарий</label><textarea id="comment" name="comment"></textarea></div>
+        <label><input type="checkbox" name="consent" required> Согласие на участие</label>
+        <button type="submit">Записаться</button>
+        <p role="status"></p>
       </form>
+      <script>
+        document.querySelector('.form').addEventListener('submit', (event) => {
+          event.preventDefault();
+          document.querySelector('[role="status"]').textContent = 'Учебная форма заполнена.';
+        });
+      </script>
     </main>
   </body>
 </html>
